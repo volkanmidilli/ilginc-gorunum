@@ -1,15 +1,15 @@
 <?php
 /**
  * Plugin Name: İlginç İcatlar Görünümü
- * Description: Kadence temasının üstüne manşetli ana sayfa, konu resimleri, alt bölüm ve açık/koyu tema düğmesi ekler. Kapatınca eski görünüm döner.
- * Version: 1.2.0
+ * Description: Kadence temasının üstüne manşetli ana sayfa, konu resimleri, alt bölüm renkleri ve açık/koyu tema düğmesi ekler. Kapatınca eski görünüm döner.
+ * Version: 1.3.0
  * Requires PHP: 7.4
  * Update URI: https://github.com/volkanmidilli/ilginc-gorunum
  */
 
 defined( 'ABSPATH' ) || exit;
 
-const IG_SURUM = '1.2.0';
+const IG_SURUM = '1.3.0';
 
 // Açıp kapatınca eski sayfalar önbellekten gelmesin.
 function ig_onbellek_temizle() {
@@ -102,46 +102,14 @@ add_action( 'the_post', function ( $yazi, $sorgu = null ) {
 	echo '<li class="ig-konular"><nav aria-label="Konular">' . $html . '</nav></li><li class="ig-baslik"><h2>Diğer yazılar</h2></li>'; // phpcs:ignore
 }, 10, 2 );
 
-// Alt bölüm: Kadence'in tek satırlık alt bilgisinin yerine geçer.
-// Sayfa bağlantıları kısa adla bulunur; yayında olmayan sayfa hiç görünmez.
-function ig_alt_bolum() {
-	$konular = '';
-	foreach ( get_categories( array( 'orderby' => 'name' ) ) as $konu ) {
-		$konular .= sprintf( '<li><a href="%s">%s</a></li>', esc_url( get_category_link( $konu ) ), esc_html( $konu->name ) );
+// Alt bölümün menüsü ve bileşenleri bir kez yerleştirilir; sonra yalnız panelden yönetilir.
+add_action( 'admin_init', function () {
+	if ( get_option( 'ig_alt_kuruldu' ) || ! current_user_can( 'manage_options' ) || 'kadence' !== get_template() ) {
+		return;
 	}
-	$sayfalar = '';
-	foreach ( array( 'hakkimizda' => 'Hakkımızda', 'iletisim' => 'Bize Ulaşın', 'gizlilik-politikasi' => 'Gizlilik Politikası' ) as $yol => $ad ) {
-		$sayfa = get_page_by_path( $yol );
-		if ( $sayfa && 'publish' === $sayfa->post_status ) {
-			$sayfalar .= sprintf( '<li><a href="%s">%s</a></li>', esc_url( get_permalink( $sayfa ) ), esc_html( $ad ) );
-		}
-	}
-	?>
-	<footer id="colophon" class="site-footer ig-alt" role="contentinfo">
-		<div class="site-container">
-			<div class="ig-alt-ust">
-				<div class="ig-alt-marka">
-					<?php echo has_custom_logo() ? get_custom_logo() : '<strong>' . esc_html( get_bloginfo( 'name' ) ) . '</strong>'; // phpcs:ignore ?>
-					<p>Her gün kullandığımız eşyaların nasıl ortaya çıktığını, kaynaklarıyla anlatıyoruz.</p>
-					<div class="ig-alt-sosyal">
-						<a href="https://www.youtube.com/@ilgincicatlar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M22.5 7.2a2.8 2.8 0 0 0-2-2C18.8 4.7 12 4.7 12 4.7s-6.8 0-8.5.5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 1 12a29 29 0 0 0 .5 4.8 2.8 2.8 0 0 0 2 2c1.7.5 8.5.5 8.5.5s6.8 0 8.5-.5a2.8 2.8 0 0 0 2-2A29 29 0 0 0 23 12a29 29 0 0 0-.5-4.8zM9.8 15.3V8.7l5.7 3.3z"/></svg>YouTube</a>
-						<a href="https://www.instagram.com/ilgincicatlarcom/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg>Instagram</a>
-					</div>
-				</div>
-				<?php if ( $konular ) : ?>
-				<nav class="ig-alt-konular" aria-labelledby="ig-alt-k"><h2 id="ig-alt-k">Konular</h2><ul><?php echo $konular; // phpcs:ignore ?></ul></nav>
-				<?php endif; ?>
-				<?php if ( $sayfalar ) : ?>
-				<nav aria-labelledby="ig-alt-s"><h2 id="ig-alt-s">İlginç İcatlar</h2><ul><?php echo $sayfalar; // phpcs:ignore ?></ul></nav>
-				<?php endif; ?>
-			</div>
-			<p class="ig-alt-son">© <?php echo esc_html( wp_date( 'Y' ) . ' ' . get_bloginfo( 'name' ) ); ?></p>
-		</div>
-	</footer>
-	<?php
-}
-add_action( 'wp', function () {
-	if ( remove_action( 'kadence_footer', 'Kadence\\footer_markup' ) ) {
-		add_action( 'kadence_footer', 'ig_alt_bolum' );
+	if ( add_option( 'ig_alt_kuruldu', IG_SURUM ) ) { // Aynı anda iki sayfa açılırsa yalnız biri kurar.
+		require __DIR__ . '/alt-kurulum.php';
+		ig_alt_kur();
+		ig_onbellek_temizle();
 	}
 } );
