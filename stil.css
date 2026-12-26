@@ -103,3 +103,20 @@
 /* Üstüne gelince başlık açık temada da okunsun; soru eki tek başına alt satıra düşmesin */
 .kadence-posts-list .loop-entry .entry-title a:hover{color:var(--ig-vurgu)}
 .home.blog:not(.paged) .entry-list-item:nth-child(-n+3) .loop-entry .entry-title a:hover{color:var(--ig-sari)}
+
+/* Alt bölüm */
+.ig-alt{margin-top:56px;padding:48px 0 0;background:var(--ig-kart);border-top:3px solid var(--ig-sari);color:var(--global-palette5);font-size:15px}
+.ig-alt a{color:var(--global-palette4);text-decoration:none}
+.ig-alt a:hover,.ig-alt a:focus-visible{color:var(--ig-vurgu);text-decoration:underline;text-underline-offset:4px}
+.ig-alt-ust{display:grid;gap:36px;padding-bottom:36px}
+.ig-alt .custom-logo{display:block;width:auto;max-width:190px;height:auto}
+.ig-alt-marka p{max-width:34ch;margin:16px 0 20px;line-height:1.6}
+.ig-alt-sosyal{display:flex;flex-wrap:wrap;gap:10px}
+.ig-alt-sosyal a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--ig-cizgi);border-radius:99px;font-weight:600}
+.ig-alt-sosyal a:hover,.ig-alt-sosyal a:focus-visible{background:var(--ig-sari);border-color:var(--ig-sari);color:#14171d;text-decoration:none}
+.ig-alt h2{margin:0 0 8px;font-size:16px;font-weight:800;color:var(--global-palette3)}
+.ig-alt ul{list-style:none;margin:0;padding:0}
+.ig-alt li a{display:block;padding:8px 0;line-height:1.5}
+.ig-alt-son{margin:0;padding:18px 0;border-top:1px solid var(--ig-cizgi);font-size:14px}
+@media(min-width:600px){.ig-alt-ust{grid-template-columns:2fr 1fr}.ig-alt-marka{grid-column:1/-1}.ig-alt-konular ul{columns:2;column-gap:28px}.ig-alt li{break-inside:avoid}}
+@media(min-width:1025px){.ig-alt-ust{grid-template-columns:5fr 5fr 3fr;gap:56px}.ig-alt-marka{grid-column:auto}}
