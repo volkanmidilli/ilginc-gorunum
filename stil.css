@@ -91,6 +91,13 @@
 .single-post .wp-block-rank-math-toc-block{background:var(--ig-kart);border:1px solid var(--ig-cizgi);border-radius:14px;padding:20px 24px;margin-bottom:28px;font-size:16px}
 .single-post .wp-block-rank-math-toc-block h2{font-size:18px;margin:0 0 8px}
 .single-post .entry-content :is(img,iframe){border-radius:12px}
+/* İzin verilmeden açılmayan video: Complianz'ın soluk kutusu yerine okunur bir düğme (yazısı Complianz ayarından gelir) */
+.single-post .entry-content .cmplz-blocked-content-container{border-radius:12px;overflow:hidden;box-shadow:none;background-color:#14171d}
+.single-post .entry-content .cmplz-blocked-content-container::before{content:"";position:absolute;inset:0;z-index:1;background:rgba(12,14,19,.5);pointer-events:none}
+.single-post .entry-content .cmplz-blocked-content-container .cmplz-blocked-content-notice{width:max-content;max-width:min(340px,calc(100% - 32px));padding:14px 22px;border:0;border-radius:14px;background:#ffc83d;color:#14171d;font-size:16px;font-weight:700;line-height:1.4;text-wrap:balance;box-shadow:0 8px 28px rgba(0,0,0,.45);cursor:pointer}
+.single-post .entry-content .cmplz-blocked-content-container .cmplz-blocked-content-notice::before{content:"";display:block;width:0;height:0;margin:0 auto 8px;border:solid transparent;border-width:11px 0 11px 18px;border-left-color:#14171d}
+.single-post .entry-content .cmplz-blocked-content-container .cmplz-blocked-content-notice:is(:hover,:focus-visible){background:#ffd974;color:#14171d}
+.single-post .entry-content .cmplz-blocked-content-container .cmplz-blocked-content-notice:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media(max-width:599px){.single-post .content-wrap .entry-content{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.kadence-posts-list .loop-entry{transition:none}}
 
