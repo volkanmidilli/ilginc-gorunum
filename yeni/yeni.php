@@ -292,15 +292,12 @@ add_filter( '404_template', function ( $dosya ) {
 	return ig_yeni() && is_active_sidebar( 'ig-404' ) ? __DIR__ . '/404.php' : $dosya;
 } );
 
-add_action( 'wp_head', function () {
-	if ( ! ig_yeni() ) {
-		return;
-	}
-	foreach ( array( 'bricolage-grotesque-latin', 'hanken-grotesk-latin' ) as $f ) {
-		printf( '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url( plugins_url( "font/$f-wght-normal.woff2", __FILE__ ) ) );
-	}
-}, 1 );
+// Yazı tipleri yükleme klasöründen gelir: barındırmanın bot koruması eklenti klasöründeki dosyalara bazen 503 veriyor.
+function ig_font_adresi() {
+	$y = wp_upload_dir( null, false );
+	return file_exists( $y['basedir'] . '/ilginc-gorunum-font/hanken-grotesk-latin-wght-normal.woff2' ) ? set_url_scheme( $y['baseurl'] . '/ilginc-gorunum-font/' ) : plugins_url( 'font/', __FILE__ );
+}
 
 function ig_yeni_css() {
-	return str_replace( 'url(font/', 'url(' . esc_url_raw( plugins_url( 'font/', __FILE__ ) ), file_get_contents( __DIR__ . '/yeni.css' ) );
+	return str_replace( 'url(font/', 'url(' . esc_url_raw( ig_font_adresi() ), file_get_contents( __DIR__ . '/yeni.css' ) );
 }

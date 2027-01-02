@@ -36,6 +36,12 @@ function ig_yeni_kur() {
 	}
 	$kanal = 'https://www.youtube.com/@ilgincicatlar';
 
+	$klasor = wp_upload_dir()['basedir'] . '/ilginc-gorunum-font';
+	wp_mkdir_p( $klasor );
+	foreach ( glob( __DIR__ . '/font/*' ) as $dosya ) {
+		copy( $dosya, $klasor . '/' . basename( $dosya ) );
+	}
+
 	$k            = array();
 	$k['ust']     = ig_menu_kur( 'Üst menü (yeni tasarım)', array_merge(
 		array( $adres( 'Konular', '#' ) + array( 'alt' => $konular ), $adres( 'Videolar', $kanal, '', true ) ),
