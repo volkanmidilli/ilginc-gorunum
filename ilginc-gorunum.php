@@ -2,14 +2,14 @@
 /**
  * Plugin Name: İlginç İcatlar Görünümü
  * Description: Kadence temasının üstüne manşetli ana sayfa, konu resimleri, alt bölüm renkleri ve açık/koyu tema düğmesi ekler. Kapatınca eski görünüm döner.
- * Version: 1.4.1
+ * Version: 1.4.2
  * Requires PHP: 7.4
  * Update URI: https://github.com/volkanmidilli/ilginc-gorunum
  */
 
 defined( 'ABSPATH' ) || exit;
 
-const IG_SURUM = '1.4.1';
+const IG_SURUM = '1.4.2';
 
 require __DIR__ . '/yeni/yeni.php';
 

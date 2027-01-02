@@ -144,7 +144,8 @@ input.search-field::placeholder{color:var(--ig-metin-sonuk);opacity:1}
 @media(max-width:767px){
   :root:root{--global-content-edge-padding:20px}
   .ig-logo{height:33px}
-  #mobile-header .site-header-main-section-right>.site-header-item:not(:has(.ig-tema)),#mobile-header .mobile-header-button-wrap{display:none}
+  #mobile-header .site-header-item:has(.search-toggle-open),#mobile-header .mobile-header-button-wrap{display:none}
+  #mobile-header .site-header-main-section-right{gap:4px}
   #mobile-header .ig-tema{border:0}
   body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
   .ig-altmenu{display:block;position:fixed;inset:auto 0 0;z-index:90;padding:4px 0 calc(4px + env(safe-area-inset-bottom));background:var(--ig-yuzey);border-top:1px solid var(--ig-cizgi)}
