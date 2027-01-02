@@ -134,7 +134,7 @@ function ig_geri_don() {
 	delete_option( 'ig_tasarim' );
 	ig_onbellek_temizle();
 }
-register_deactivation_hook( __DIR__ . '/../ilginc-gorunum.php', 'ig_geri_don' );
+register_deactivation_hook( dirname( __DIR__ ) . '/ilginc-gorunum.php', 'ig_geri_don' );
 
 // Site simgesi medya kitaplığına bir kez yüklenir.
 function ig_simge_yukle() {
