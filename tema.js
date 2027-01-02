@@ -11,17 +11,23 @@
       d.setAttribute('aria-label', d.title);
     });
   }
-  document.querySelectorAll('.site-header-main-section-right').forEach(function (yer) {
-    var d = document.createElement('button');
-    d.type = 'button';
-    d.className = 'ig-tema';
+  function bagla(d) {
     d.addEventListener('click', function () {
       kok.dataset.tema = kok.dataset.tema === 'acik' ? 'koyu' : 'acik';
       try { localStorage.setItem('ig-tema', kok.dataset.tema); } catch (e) {}
       yaz();
     });
-    yer.closest('#mobile-header') ? yer.prepend(d) : yer.append(d);
     dugmeler.push(d);
+  }
+  // Yeni tasarımda düğme sayfayla gelir, eskisinde burada eklenir.
+  var hazir = document.querySelectorAll('.ig-tema');
+  hazir.forEach(bagla);
+  if (!hazir.length) document.querySelectorAll('.site-header-main-section-right').forEach(function (yer) {
+    var d = document.createElement('button');
+    d.type = 'button';
+    d.className = 'ig-tema';
+    bagla(d);
+    yer.closest('#mobile-header') ? yer.prepend(d) : yer.append(d);
   });
   yaz();
 

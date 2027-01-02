@@ -1,0 +1,161 @@
+@font-face{font-family:'Bricolage Grotesque';src:url(font/bricolage-grotesque-latin-ext-wght-normal.woff2) format('woff2');font-weight:200 800;font-display:swap;unicode-range:U+20,U+A0,U+100-107,U+10A-113,U+116-11B,U+11E-123,U+126-12B,U+12E-130,U+132-133,U+136-137,U+139-13E,U+141-148,U+14A-14D,U+150-151,U+154-15B,U+15E-161,U+164-165,U+168-17E,U+1A0-1A1,U+1AF-1B0,U+1CD-1CE,U+218-21B,U+237,U+2C7,U+2DD,U+300-301,U+303-304,U+306-30C,U+31B,U+323,U+326-328,U+1E80-1E85,U+1E9E,U+1EF2-1EF9,U+2020,U+20A1,U+20A4,U+20A6,U+20A8-20A9,U+20AB,U+20AD-20AE,U+20B1-20B2,U+20B4-20B5,U+20B8-20BA,U+20BC-20BF,U+2113}
+@font-face{font-family:'Bricolage Grotesque';src:url(font/bricolage-grotesque-latin-wght-normal.woff2) format('woff2');font-weight:200 800;font-display:swap;unicode-range:U+20-7E,U+A0-A3,U+A5-AC,U+AE-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+300-304,U+308-309,U+323,U+1EA0-1EA1,U+1EA4-1EAD,U+1EB8-1EB9,U+1EBE-1EC7,U+1ECC-1ECD,U+1ED0-1ED9,U+2002,U+2009,U+200B,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+202F,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212}
+@font-face{font-family:'Hanken Grotesk';src:url(font/hanken-grotesk-latin-ext-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+20,U+A0,U+100-130,U+132-151,U+154-17E,U+18F,U+192,U+19D,U+1A0-1A1,U+1AF-1B0,U+1CD-1D4,U+1E6-1E7,U+1EA-1EB,U+1FA-1FF,U+218-21B,U+232-233,U+237,U+259,U+272,U+2C7,U+2DD,U+2F5-2F6,U+300-301,U+303-304,U+306-309,U+30B-30C,U+31B,U+323,U+326-328,U+1E20-1E21,U+1E44-1E45,U+1E80-1E85,U+1E9E,U+1EF2-1EF9,U+2020,U+20AB,U+20B1,U+20B3-20B4,U+20B8,U+20BD}
+@font-face{font-family:'Hanken Grotesk';src:url(font/hanken-grotesk-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+20-7E,U+A0-FF,U+131,U+152-153,U+1FA-1FB,U+2C6,U+2DA,U+2DC,U+300-304,U+308-30A,U+323,U+1EA0-1EA1,U+1EA4-1EAD,U+1EB8-1EB9,U+1EBE-1EC7,U+1ECC-1ECD,U+1ED0-1ED9,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2212,U+2215}
+/* Yeni tasarım. Değerler tasarımın renk, ölçü ve yazı tanımlarından gelir; koyu = Gece, acik = Gündüz. */
+:root{
+  color-scheme:dark;
+  --ig-pembe:#FF2E63;--ig-turkuaz:#08D9D6;--ig-ust-renk:#14171D;
+  --ig-zemin:#1C2029;--ig-yuzey:#252A34;--ig-yuzey-ust:#313846;--ig-cizgi:#414A5A;--ig-cizgi-guclu:#7F899B;
+  --ig-metin:#EAEAEA;--ig-metin-sonuk:#B3BBC8;--ig-sanki:#FF7C9C;--ig-meger:#08D9D6;
+  --ig-baslik:"Bricolage Grotesque","Arial Black",sans-serif;--ig-govde:"Hanken Grotesk",system-ui,sans-serif;
+  /* Kartların ve yazı sayfasının kullandığı adlar (Aşama 2 ve 3'e kadar) */
+  --ig-vurgu:var(--ig-meger);--ig-sari:var(--ig-turkuaz);--ig-sari-acik:#5BE8E5;--ig-kart:var(--ig-yuzey);
+  --global-content-width:1248px}
+:root[data-tema=acik]{
+  color-scheme:light;
+  --ig-zemin:#F3F4F6;--ig-yuzey:#FFFFFF;--ig-yuzey-ust:#E6E8EC;--ig-cizgi:#CDD2DA;--ig-cizgi-guclu:#727C8C;
+  --ig-metin:#252A34;--ig-metin-sonuk:#545D6C;--ig-sanki:#C20D43;--ig-meger:#006B69}
+:root:root{
+  --global-palette3:var(--ig-metin);--global-palette4:var(--ig-metin);--global-palette5:var(--ig-metin-sonuk);--global-palette6:var(--ig-metin-sonuk);
+  --global-palette7:var(--ig-yuzey-ust);--global-palette8:var(--ig-zemin);--global-palette9:var(--ig-yuzey);
+  --global-palette-highlight:var(--ig-meger);--global-palette-highlight-alt:var(--ig-metin);
+  --global-palette-btn:#14171D;--global-palette-btn-hover:#14171D;--global-palette-btn-bg:var(--ig-pembe);--global-palette-btn-bg-hover:var(--ig-pembe);
+  --global-content-edge-padding:24px}
+html,body{background:var(--ig-zemin)}
+body{color:var(--ig-metin);-webkit-font-smoothing:antialiased;font-synthesis:none}
+:is(h1,h2,h3,h4):not(.ig-x){font-family:var(--ig-baslik)}
+h1,.entry-title{font-weight:800;letter-spacing:-.025em}
+h2{font-weight:750;letter-spacing:-.02em}
+button,input,select,textarea{font-family:var(--ig-govde)}
+:is(a,button,input,textarea,select,summary,[tabindex]):focus-visible{outline:3px solid var(--ig-meger)!important;outline-offset:3px}
+.ig-s{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* Düğmeler */
+.button,.wp-block-button__link,.wp-element-button,input[type=submit]{box-shadow:none!important;border-radius:999px;color:#14171D;background:var(--ig-pembe);font-weight:700}
+.wp-block-button__link{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:2px solid transparent;font-size:16px;line-height:1.2;text-align:center}
+.wp-block-button__link:hover,.button:hover{filter:brightness(1.08);color:#14171D;background:var(--ig-pembe)}
+.is-style-outline>.wp-block-button__link{background:none;color:var(--ig-metin);border:2px solid var(--ig-cizgi-guclu);padding:0 22px}
+.is-style-outline>.wp-block-button__link:hover{background:var(--ig-yuzey-ust);color:var(--ig-metin);filter:none}
+
+/* Üst menü */
+#masthead,#masthead :is(.site-header-row-container-inner,.site-main-header-wrap,.site-header-inner-wrap){background:var(--ig-zemin)}
+#masthead{position:relative;z-index:100}
+#masthead .site-branding{padding:0}
+#masthead .site-branding a.brand{max-width:none}
+.ig-logo{display:block;width:auto;height:42px;max-width:none;fill:currentColor}
+#masthead .site-header-section{align-items:center}
+#masthead .site-header-section>.site-header-item{margin:0;padding:0}
+#masthead .site-header-main-section-left{gap:32px}
+#masthead .site-header-main-section-right{gap:12px}
+#primary-menu{gap:26px}
+#primary-menu>li>a{padding:10px 0;font-size:16px;font-weight:600;line-height:1.4;color:var(--ig-metin)}
+#primary-menu>li:is(:hover,:focus-within,.current-menu-item,.current-menu-ancestor)>a{color:var(--ig-meger)}
+.header-navigation .header-menu-container ul ul.sub-menu{width:max-content;min-width:230px;padding:8px;border:1px solid var(--ig-cizgi);border-radius:14px;background:var(--ig-yuzey);box-shadow:none}
+.header-navigation .header-menu-container ul ul li.menu-item{border:0}
+.header-navigation .header-menu-container ul ul li.menu-item>a{width:100%;padding:11px 14px;border-radius:6px;font-size:16px;font-weight:600;line-height:1.4;color:var(--ig-metin);background:none}
+.header-navigation .header-menu-container ul ul li.menu-item>a:is(:hover,:focus-visible){background:var(--ig-yuzey-ust);color:var(--ig-meger)}
+#masthead .search-toggle-open{display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:center;gap:10px;width:250px;height:44px;padding:0 16px;border:1px solid var(--ig-cizgi-guclu);border-radius:999px;background:var(--ig-yuzey-ust);color:var(--ig-metin-sonuk);font-size:15px;font-weight:400;box-shadow:none}
+#masthead .search-toggle-open:hover{border-color:var(--ig-metin)}
+#masthead .search-toggle-label{padding:0;white-space:nowrap}
+#masthead .search-toggle-icon{display:flex;font-size:18px}
+#masthead .site-header-item:has(.ig-tema){display:flex;align-items:center;gap:12px}
+.ig-tema,.ig-tema:is(:hover,:focus){display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--ig-yuzey-ust);color:var(--ig-metin);box-shadow:none;cursor:pointer}
+.ig-tema:hover{color:var(--ig-meger)}
+#masthead :is(.header-button,.mobile-header-button){display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:0;font-size:15px;line-height:1.2;white-space:nowrap}
+#masthead .menu-toggle-open,#masthead .menu-toggle-open:is(:hover,:focus){display:grid;place-items:center;width:44px;height:44px;padding:0;color:var(--ig-metin);background:none;box-shadow:none}
+
+/* Açılan menü ve arama */
+.popup-drawer .drawer-inner{background:var(--ig-yuzey);color:var(--ig-metin);box-shadow:none}
+.popup-drawer .drawer-toggle,.popup-drawer .drawer-toggle:is(:hover,:focus){display:grid;place-items:center;width:44px;height:44px;padding:0;color:var(--ig-metin);background:none;box-shadow:none}
+#mobile-drawer :is(a,.drawer-sub-toggle){color:var(--ig-metin);font-size:17px;font-weight:600}
+#mobile-drawer :is(a:hover,.current-menu-item>a){color:var(--ig-meger)}
+#mobile-drawer :is(.menu-item>a,.drawer-nav-drop-wrap,.drawer-sub-toggle){border-color:var(--ig-cizgi)}
+#search-drawer .drawer-inner{background:var(--ig-zemin)}
+#search-drawer .drawer-inner input.search-field,input[type=search]{border:1px solid var(--ig-cizgi-guclu);border-radius:999px;background:var(--ig-yuzey-ust);color:var(--ig-metin);box-shadow:none}
+input.search-field::placeholder{color:var(--ig-metin-sonuk);opacity:1}
+.search-form :is(.search-submit,.kadence-search-icon-wrap){color:var(--ig-metin);background:none}
+
+/*ICERIK*/
+/* Kartlar, Aşama 2 ve 3'e kadar yalnız renk ve yazı tipi olarak uyar */
+.loop-entry .entry-title,.ig-baslik h2{font-family:var(--ig-baslik)}
+.ig-videolu .post-thumbnail::after,.entry-taxonomies a,.entry-taxonomies a:hover,.ig-konular a{font-size:14px}
+
+/* Sanki ile Meğer */
+.ig-kisi,.ig-kisi:is(:hover,:focus,:active){display:block;flex:none;padding:0;border:0;background:none;box-shadow:none;cursor:pointer;transform-origin:50% 100%}
+.ig-kisi svg{display:block;width:100%;height:auto;overflow:visible}
+.ig-kafa{transition:transform .25s}
+.ig-kisi:hover .ig-kafa{transform:translateY(-12px)}
+.ig-kisi:hover svg{animation:ig-zipla .5s}
+@keyframes ig-zipla{30%{transform:translateY(-14px) rotate(-3deg)}60%{transform:translateY(0) rotate(2deg)}}
+.ig-balon{position:relative;display:inline-block;padding:12px 18px;border-radius:20px;background:#FFFFFF;color:#14171D;font-size:17px;font-weight:700;line-height:1.3}
+.ig-balon::after{content:"";position:absolute;right:26px;bottom:-11px;border:solid transparent;border-width:12px 12px 0 0;border-top-color:#FFFFFF}
+.ig-balon.ig-yan::after{right:-11px;bottom:auto;top:50%;margin-top:-4px}
+
+/* Alt bölüm: metin, bağlantı ve menüler panelden gelir */
+#colophon{margin-top:96px;padding:72px 0 40px;border:0;background:var(--ig-yuzey);color:var(--ig-metin-sonuk);font-size:16px}
+.error404 #colophon{display:none}
+#colophon .site-footer-row-container-inner{background:none}
+#colophon :is(.site-top-footer-inner-wrap,.site-middle-footer-inner-wrap,.site-bottom-footer-inner-wrap){padding:0;border:0;min-height:0}
+#colophon .widget{margin:0}
+#colophon .footer-widget4 .footer-widget-area-inner{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+#colophon .ig-soz{max-width:13em;margin:0;font-family:var(--ig-baslik);font-size:46px;font-weight:800;line-height:1.06;letter-spacing:-.025em;color:var(--ig-metin);text-wrap:balance}
+#colophon .wp-block-buttons{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.ig-ikili{display:flex;align-items:flex-end;gap:14px}
+.ig-ikili>div{display:grid;justify-items:center;gap:14px;width:170px}
+.ig-ikili .ig-kisi{width:54px}.ig-ikili .ig-balon{font-size:15px}
+#colophon .site-middle-footer-inner-wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px 200px;gap:60px;margin-top:56px}
+#colophon .footer-widget5 p{max-width:30em;margin:16px 0 0;font-weight:500;line-height:1.4}
+#colophon .footer-widget5 .ig-logo{color:var(--ig-metin)}
+#colophon .widget-title{margin:0 0 12px;font-size:16px;font-weight:700;line-height:1.3;letter-spacing:0;text-transform:none;color:var(--ig-metin)}
+#colophon .widget ul{list-style:none;margin:0;padding:0}
+#colophon .widget_categories ul{columns:2;column-gap:20px}
+#colophon .widget li{margin:0;padding:0;border:0;break-inside:avoid}
+#colophon .widget li a{display:inline-block;padding:6px 0;line-height:1.5;color:var(--ig-metin-sonuk);text-decoration:none}
+#colophon .widget li a:hover{color:var(--ig-metin);text-decoration:underline}
+#colophon .site-bottom-footer-inner-wrap{margin-top:40px;font-size:14px;font-weight:500}
+#colophon .footer-html p{margin:0;text-align:left}
+
+/* 404 */
+.error404 #inner-wrap{background:var(--ig-zemin)}
+.ig-yok{max-width:1200px;margin:0 auto}
+.ig-yok-ic{position:relative;height:560px;padding:64px 72px;overflow:hidden;background:var(--ig-pembe);color:#14171D}
+.ig-yok h1{max-width:9em;margin:0;font-size:84px;font-weight:800;line-height:1;letter-spacing:-.03em;color:inherit;text-wrap:balance}
+.ig-yok p{max-width:25em;margin:18px 0 28px;font-size:21px;line-height:1.5}
+.ig-yok .wp-block-button__link,.ig-yok .wp-block-button__link:hover{background:#14171D;color:#FFFFFF}
+.ig-yok :focus-visible{outline-color:#14171D!important}
+.ig-yok .ig-kisi{position:absolute;right:110px;bottom:-60px;width:210px}
+.ig-yok .ig-balon{position:absolute;right:350px;bottom:270px}
+
+/* Telefon alt menüsü */
+.ig-altmenu{display:none}
+
+@media(max-width:1239px){
+  #masthead .search-toggle-open{width:210px}
+  #masthead .site-header-main-section-left{gap:24px}#primary-menu{gap:20px}
+  #colophon .ig-soz{font-size:clamp(32px,4.2vw,46px)}
+  #colophon .site-middle-footer-inner-wrap{grid-template-columns:1fr 1fr;gap:40px}
+  #colophon .site-footer-middle-section-1{grid-column:1/-1}
+  .ig-yok h1{font-size:clamp(52px,7.4vw,84px)}
+}
+@media(max-width:1024px){
+  .ig-yok .ig-kisi{right:50px;width:180px}.ig-yok .ig-balon{right:250px;bottom:210px}
+}
+@media(max-width:899px){#colophon .footer-widget4 .footer-widget-area-inner{display:block}.ig-ikili{margin-top:40px}}
+@media(max-width:767px){
+  :root:root{--global-content-edge-padding:20px}
+  .ig-logo{height:33px}
+  #mobile-header .site-header-main-section-right>.site-header-item:not(:has(.ig-tema)),#mobile-header .mobile-header-button-wrap{display:none}
+  #mobile-header .ig-tema{background:none}
+  body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+  .ig-altmenu{display:block;position:fixed;inset:auto 0 0;z-index:90;padding:4px 0 calc(4px + env(safe-area-inset-bottom));background:var(--ig-yuzey);border-top:1px solid var(--ig-cizgi)}
+  .ig-altmenu ul{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin:0;padding:0;list-style:none}
+  .ig-altmenu a{display:grid;justify-items:center;gap:3px;padding:8px 0;font-size:14px;font-weight:600;line-height:1.4;color:var(--ig-metin-sonuk);text-decoration:none}
+  .ig-altmenu .current-menu-item>a{color:var(--ig-meger)}
+  #colophon{margin-top:64px;padding:48px 0 32px}
+  #colophon .site-middle-footer-inner-wrap{grid-template-columns:1fr;margin-top:40px}
+  .ig-yok-ic{height:auto;min-height:620px;padding:40px 20px 300px}
+  .ig-yok h1{font-size:clamp(40px,13vw,64px)}.ig-yok p{font-size:18px}
+  .ig-yok .ig-kisi{right:24px;width:120px;bottom:-40px}.ig-yok .ig-balon{right:166px;bottom:140px;max-width:180px}
+}
+@media(prefers-reduced-motion:reduce){.ig-kisi:hover svg{animation:none}.ig-kisi:hover .ig-kafa{transform:none}.ig-kafa{transition:none}}

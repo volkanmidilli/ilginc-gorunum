@@ -2,14 +2,16 @@
 /**
  * Plugin Name: İlginç İcatlar Görünümü
  * Description: Kadence temasının üstüne manşetli ana sayfa, konu resimleri, alt bölüm renkleri ve açık/koyu tema düğmesi ekler. Kapatınca eski görünüm döner.
- * Version: 1.3.1
+ * Version: 1.4.0
  * Requires PHP: 7.4
  * Update URI: https://github.com/volkanmidilli/ilginc-gorunum
  */
 
 defined( 'ABSPATH' ) || exit;
 
-const IG_SURUM = '1.3.1';
+const IG_SURUM = '1.4.0';
+
+require __DIR__ . '/yeni/yeni.php';
 
 // Açıp kapatınca eski sayfalar önbellekten gelmesin.
 function ig_onbellek_temizle() {
@@ -57,13 +59,14 @@ add_action( 'wp_head', function () {
 
 // Stil ve betik sayfanın içine yazılır: hosting ayrı dosyalara ara ara 503 verdiği için görünüm onlara bağlı kalmasın.
 add_action( 'wp_enqueue_scripts', function () {
-	$css = str_replace( 'logo-koyu.png', esc_url_raw( plugins_url( 'logo-koyu.png', __FILE__ ) ), file_get_contents( __DIR__ . '/stil.css' ) );
+	$css = ig_yeni() ? ig_yeni_css() : str_replace( 'logo-koyu.png', esc_url_raw( plugins_url( 'logo-koyu.png', __FILE__ ) ), file_get_contents( __DIR__ . '/stil.css' ) );
+	$css = str_replace( '/*ICERIK*/', file_get_contents( __DIR__ . '/icerik.css' ), $css );
 	wp_register_style( 'ilginc-gorunum', false, array(), IG_SURUM );
 	wp_enqueue_style( 'ilginc-gorunum' );
 	wp_add_inline_style( 'ilginc-gorunum', $css );
 	wp_register_script( 'ilginc-gorunum', false, array(), IG_SURUM, true );
 	wp_enqueue_script( 'ilginc-gorunum' );
-	wp_add_inline_script( 'ilginc-gorunum', file_get_contents( __DIR__ . '/tema.js' ) );
+	wp_add_inline_script( 'ilginc-gorunum', file_get_contents( __DIR__ . '/tema.js' ) . ( ig_yeni() ? file_get_contents( __DIR__ . '/yeni/yeni.js' ) : '' ) );
 }, 100 );
 
 // Karta "videolu" ve okuma süresi bilgisini sınıf olarak ekler; tema.js bunları yazıya çevirir.
