@@ -35,8 +35,8 @@ button,input,select,textarea{font-family:var(--ig-govde)}
 .button,.wp-block-button__link,.wp-element-button,input[type=submit]{box-shadow:none!important;border-radius:999px;color:#14171D;background:var(--ig-pembe);font-weight:700}
 .wp-block-button__link{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:2px solid transparent;font-size:16px;line-height:1.2;text-align:center}
 .wp-block-button__link:hover,.button:hover{filter:brightness(1.08);color:#14171D;background:var(--ig-pembe)}
-.is-style-outline>.wp-block-button__link{background:none;color:var(--ig-metin);border:2px solid var(--ig-cizgi-guclu);padding:0 22px}
-.is-style-outline>.wp-block-button__link:hover{background:var(--ig-yuzey-ust);color:var(--ig-metin);filter:none}
+.wp-block-button.is-style-outline>.wp-block-button__link:not(.ig-x){background:none;color:var(--ig-metin);border:2px solid var(--ig-cizgi-guclu);padding:0 22px}
+.wp-block-button.is-style-outline>.wp-block-button__link:not(.ig-x):hover{background:var(--ig-yuzey-ust);color:var(--ig-metin);filter:none}
 
 /* Üst menü */
 #masthead,#masthead :is(.site-header-row-container-inner,.site-main-header-wrap,.site-header-inner-wrap){background:var(--ig-zemin)}
