@@ -160,3 +160,5 @@ input.search-field::placeholder{color:var(--ig-metin-sonuk);opacity:1}
 }
 @media(prefers-reduced-motion:reduce){.ig-kisi:hover svg{animation:none}.ig-kisi:hover .ig-kafa{transform:none}.ig-kafa{transition:none}}
 @media(min-width:1240px){#masthead :is(.site-header-main-section-right,.site-header-item:has(.ig-tema)){gap:32px}}
+/* Çerez kutusu: Complianz ayarındaki eski sarı yerine marka pembesi */
+.cmplz-cookiebanner .cmplz-buttons .cmplz-btn.cmplz-accept{background-color:var(--ig-pembe)!important;border-color:var(--ig-pembe)!important;color:#14171D!important}

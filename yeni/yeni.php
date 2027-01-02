@@ -301,3 +301,10 @@ function ig_font_adresi() {
 function ig_yeni_css() {
 	return str_replace( 'url(font/', 'url(' . esc_url_raw( ig_font_adresi() ), file_get_contents( __DIR__ . '/yeni.css' ) );
 }
+
+// Ana sayfanın tek H1'i: görünmez, arama motoru ve ekran okuyucu için.
+add_action( 'kadence_before_main_content', function () {
+	if ( ig_yeni() && is_home() ) {
+		echo '<h1 class="screen-reader-text">' . esc_html( get_bloginfo( 'name' ) ) . '</h1>';
+	}
+} );
