@@ -159,7 +159,8 @@ add_action( 'admin_post_ig_tasarim', function () {
 	if ( ! current_user_can( 'manage_options' ) || 'kadence' !== get_template() ) {
 		wp_die( 'Bu işlem için yetkin yok.', 403 );
 	}
-	$is = sanitize_key( $_GET['is'] ?? '' );
+	$is  = sanitize_key( $_GET['is'] ?? '' );
+	$git = ig_yazi_islem( $is );
 	if ( 'ac' === $is ) {
 		if ( ! get_option( 'ig_yeni_kurulum' ) ) {
 			require_once __DIR__ . '/kurulum.php';
@@ -173,7 +174,7 @@ add_action( 'admin_post_ig_tasarim', function () {
 	} elseif ( 'geri' === $is ) {
 		ig_geri_don();
 	}
-	wp_safe_redirect( home_url( '/' ) );
+	wp_safe_redirect( $git ? $git : home_url( '/' ) );
 	exit;
 } );
 
@@ -193,6 +194,15 @@ add_action( 'admin_bar_menu', function ( $cubuk ) {
 	$acik = get_user_meta( get_current_user_id(), 'ig_onizleme', true );
 	$cubuk->add_node( array( 'id' => 'ig-tasarim', 'title' => 'Yeni tasarım: ' . ( ig_canli() ? 'canlıda' : ( $acik ? 'yalnız sen görüyorsun' : 'kapalı' ) ) ) );
 	if ( ig_canli() ) {
+		$yazi = get_user_meta( get_current_user_id(), 'ig_yazi_onizleme', true );
+		if ( ig_yazi_canli() ) {
+			$ekle( 'yazi-geri', 'Yazı sayfasını eski hâline döndür', 'yazi-geri', 'Yazı sayfası bütün ziyaretçiler için önceki görünüme dönsün mü?' );
+		} elseif ( $yazi ) {
+			$ekle( 'yazi-kapat', 'Yazı sayfası önizlemesini kapat', 'yazi-kapat' );
+			$ekle( 'yazi-canli', 'Yazı sayfasını canlıya al', 'yazi-canli', 'Yeni yazı sayfasını bütün ziyaretçiler görsün mü?' );
+		} else {
+			$ekle( 'yazi-ac', 'Yazı sayfası önizlemesini aç (yalnız sen görürsün)', 'yazi-ac' );
+		}
 		$ekle( 'geri', 'Eski tasarıma dön', 'geri', 'Site bütün ziyaretçiler için eski tasarıma dönsün mü?' );
 	} elseif ( $acik ) {
 		$ekle( 'kapat', 'Önizlemeyi kapat', 'kapat' );
@@ -308,3 +318,15 @@ add_action( 'kadence_before_main_content', function () {
 		echo '<h1 class="screen-reader-text">' . esc_html( get_bloginfo( 'name' ) ) . '</h1>';
 	}
 } );
+
+// 404 sayfasının tarayıcı başlığı, sayfadaki başlıktan gelir.
+function ig_404_basligi( $baslik ) {
+	if ( ! is_404() || ! ig_yeni() || ! is_active_sidebar( 'ig-404' ) ) {
+		return $baslik;
+	}
+	ob_start();
+	dynamic_sidebar( 'ig-404' );
+	return preg_match( '~<h1[^>]*>(.*?)</h1>~is', ob_get_clean(), $m ) ? rtrim( trim( wp_strip_all_tags( $m[1] ) ), '.' ) . ' - ' . get_bloginfo( 'name' ) : $baslik;
+}
+add_filter( 'pre_get_document_title', 'ig_404_basligi', 99 );
+add_filter( 'rank_math/frontend/title', 'ig_404_basligi', 99 );

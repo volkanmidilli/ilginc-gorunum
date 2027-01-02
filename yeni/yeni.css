@@ -162,3 +162,9 @@ input.search-field::placeholder{color:var(--ig-metin-sonuk);opacity:1}
 @media(min-width:1240px){#masthead :is(.site-header-main-section-right,.site-header-item:has(.ig-tema)){gap:32px}}
 /* Çerez kutusu: Complianz ayarındaki eski sarı yerine marka pembesi */
 .cmplz-cookiebanner .cmplz-buttons .cmplz-btn.cmplz-accept{background-color:var(--ig-pembe)!important;border-color:var(--ig-pembe)!important;color:#14171D!important}
+/* Başa dön: tema düğmesiyle aynı. "İzinleri yönet" düğmesinin ve telefon menüsünün üstünde durur, çerez kutusu açıkken gizlenir. */
+#kt-scroll-up.kadence-scroll-to-top,#kt-scroll-up-reader.kadence-scroll-to-top{align-items:center;justify-content:center;right:24px;bottom:72px;padding:0;border:1px solid var(--ig-cizgi-guclu);border-radius:50%;background:var(--ig-zemin);color:var(--ig-metin);font-size:18px;box-shadow:none}
+#kt-scroll-up.kadence-scroll-to-top,#kt-scroll-up-reader.kadence-scroll-to-top:focus{width:44px;height:44px}
+#kt-scroll-up.kadence-scroll-to-top:hover{color:var(--ig-meger)}
+body:has(.cmplz-cookiebanner.cmplz-show) #kt-scroll-up{visibility:hidden}
+@media(max-width:767px){#kt-scroll-up.kadence-scroll-to-top,#kt-scroll-up-reader.kadence-scroll-to-top{bottom:calc(90px + env(safe-area-inset-bottom))}}
