@@ -158,3 +158,4 @@ input.search-field::placeholder{color:var(--ig-metin-sonuk);opacity:1}
   .ig-yok .ig-kisi{right:24px;width:120px;bottom:-40px}.ig-yok .ig-balon{right:166px;bottom:140px;max-width:180px}
 }
 @media(prefers-reduced-motion:reduce){.ig-kisi:hover svg{animation:none}.ig-kisi:hover .ig-kafa{transform:none}.ig-kafa{transition:none}}
+@media(min-width:1240px){#masthead :is(.site-header-main-section-right,.site-header-item:has(.ig-tema)){gap:32px}}
