@@ -20,7 +20,7 @@
   --global-palette3:var(--ig-metin);--global-palette4:var(--ig-metin);--global-palette5:var(--ig-metin-sonuk);--global-palette6:var(--ig-metin-sonuk);
   --global-palette7:var(--ig-yuzey-ust);--global-palette8:var(--ig-zemin);--global-palette9:var(--ig-yuzey);
   --global-palette-highlight:var(--ig-meger);--global-palette-highlight-alt:var(--ig-metin);
-  --global-palette-btn:#14171D;--global-palette-btn-hover:#14171D;--global-palette-btn-bg:var(--ig-pembe);--global-palette-btn-bg-hover:var(--ig-pembe);
+  --global-palette-btn-out:var(--ig-metin);--global-palette-btn-out-hover:var(--ig-metin);--global-palette-btn:#14171D;--global-palette-btn-hover:#14171D;--global-palette-btn-bg:var(--ig-pembe);--global-palette-btn-bg-hover:var(--ig-pembe);
   --global-content-edge-padding:24px}
 html,body{background:var(--ig-zemin)}
 body{color:var(--ig-metin);-webkit-font-smoothing:antialiased;font-synthesis:none}
